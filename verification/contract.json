@@ -1,0 +1,8 @@
+{
+  "scope": "双端整数环形队列，容量 256，满和空操作返回失败。",
+  "domain": "遍历所有 4 步双端操作，与移位数组对照。",
+  "mutant": [
+    "    q.head = (q.head + 255) % 256; q.data[q.head] = x; q.n += 1; return true;",
+    "    q.head = (q.head + 254) % 256; q.data[q.head] = x; q.n += 1; return true;"
+  ]
+}
