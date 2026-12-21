@@ -3,8 +3,17 @@
 建议导入名为 `collections_deque`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-push_front(input, options) -> Result
-deque_diagnostic(error) -> Diagnostic
+push_front(q, x) -> bool
+push_back(q, x) -> bool
+pop_front(q) -> i64, bool
+pop_back(q) -> i64, bool
+peek_front(q) -> i64, bool
+peek_back(q) -> i64, bool
+get(q, idx) -> i64, bool
+len(q) -> i64
+is_empty(q) -> bool
+clear(q)
+deque_diagnostic(q) -> const u8[:]
 ```
 
 | 契约 | 含义 |

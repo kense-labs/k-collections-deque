@@ -2,6 +2,15 @@
 
 All notable changes to `k-collections-deque` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `peek_front`, `peek_back`, `get`, `len`, `is_empty`, and `clear` operations to `collections_deque::Deque`.
+- Expanded E2E tests and bounded verification model to cover the new operations.
+
+### Changed
+- Replaced modulo with bitmask indexing in `push_front`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
