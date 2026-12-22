@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `91bf408bde1868d42f040b4c3c0332f3fc4dabcb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6bcacfda82e2fb634af17c12bea8cb3a40ab93e7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为双端整数环形队列，容量 256，满和空操作返回失败。
 - [独立判据及枚举](model.k) 生成 256 个观察值，期望为真的有 208 个，为假的有 48 个。
 - 输入边界为遍历所有 4 步双端操作，与移位数组对照。
-- 契约文件 SHA-256 为 `0409026dc578b0ea526d76f0abc269b90c59abc9629eb362aa65e0497bca20ce`。
+- 契约文件 SHA-256 为 `5f2b72ce939f42b3f0df2421f4f32995d0f3e39594f455f9204aa97d1cfcc58d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    q.head = (q.head + 255) % 256; q.data[q.head] = x; q.n += 1; return true;` 改为 `    q.head = (q.head + 254) % 256; q.data[q.head] = x; q.n += 1; return true;` 后，第 0 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `let h = (q.head + 255) & 255; q.head = h; q.data[h] = x; q.n += 1; return true;` 改为 `let h = (q.head + 254) & 255; q.head = h; q.data[h] = x; q.n += 1; return true;` 后，第 0 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
